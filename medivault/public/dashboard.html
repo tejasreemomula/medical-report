@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — MediVault</title>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="user-card" id="userCard">
+          <div class="avatar">👤</div>
+          <div>
+            <div id="userName" class="user-name">Loading...</div>
+            <div id="userRole" class="user-role">—</div>
+          </div>
+        </div>
+        <nav class="side-nav">
+          <a href="dashboard.html" class="active">Dashboard</a>
+          <a href="upload.html">Upload Records</a>
+          <button class="link" id="logoutBtn">Sign Out</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="card">
+          <div class="toolbar">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search by file name, notes, or patient ID"
+            />
+            <select id="typeFilter">
+              <option value="">All Types</option>
+              <option value="report">Report</option>
+              <option value="prescription">Prescription</option>
+              <option value="image">Image</option>
+            </select>
+          </div>
+          <div id="recordsList" class="record-grid"></div>
+          <p id="recordsEmpty" class="muted hidden">No records found.</p>
+        </section>
+
+        <section class="card insights">
+          <h3>AI-powered Insights (demo)</h3>
+          <div class="insights-grid">
+            <div class="kpi">
+              <div class="kpi-value" id="kpiTotal">0</div>
+              <div class="kpi-label">Total Records</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-value" id="kpiMostType">—</div>
+              <div class="kpi-label">Most Common Type</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-value" id="kpiRecent">0</div>
+              <div class="kpi-label">Last 30 Days</div>
+            </div>
+          </div>
+          <canvas id="miniChart" height="120"></canvas>
+          <p class="muted">
+            These are simple computed stats for demo purposes.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script src="assets/js/firebase.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+      renderNavbar();
+      renderFooter();
+      requireAuth();
+      initDashboard();
+    </script>
+  </body>
+</html>

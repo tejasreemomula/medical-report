@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — MediVault</title>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container narrow">
+      <h2>Create your MediVault account</h2>
+      <form id="signupForm" class="card form">
+        <div class="grid-2">
+          <label>
+            <span>Name</span>
+            <input type="text" id="name" required />
+          </label>
+          <label>
+            <span>Age</span>
+            <input type="number" id="age" min="0" required />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>
+            <span>Contact</span>
+            <input
+              type="text"
+              id="contact"
+              placeholder="+91-XXXXXXXXXX"
+              required
+            />
+          </label>
+          <label>
+            <span>Health ID</span>
+            <input
+              type="text"
+              id="healthId"
+              placeholder="ABHA or hospital ID"
+              required
+            />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>
+            <span>Role</span>
+            <select id="role" required>
+              <option value="patient">Patient</option>
+              <option value="doctor">Doctor</option>
+            </select>
+          </label>
+          <div></div>
+        </div>
+        <div class="grid-2">
+          <label>
+            <span>Email</span>
+            <input type="email" id="email" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="password" minlength="6" required />
+          </label>
+        </div>
+        <button type="submit" class="btn primary">Create Account</button>
+        <p class="muted">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+        <p id="signupError" class="error hidden"></p>
+      </form>
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="assets/js/firebase.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+      renderNavbar();
+      renderFooter();
+      attachSignupHandler();
+    </script>
+  </body>
+</html>

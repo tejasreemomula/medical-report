@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload — MediVault</title>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="user-card" id="userCard">
+          <div class="avatar">📤</div>
+          <div>
+            <div class="user-name">Upload Center</div>
+            <div class="user-role">MediVault</div>
+          </div>
+        </div>
+        <nav class="side-nav">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="upload.html" class="active">Upload Records</a>
+          <button class="link" id="logoutBtn">Sign Out</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="card form">
+          <h3>Upload a medical file</h3>
+          <form id="uploadForm">
+            <div class="grid-2">
+              <label>
+                <span>Title</span>
+                <input
+                  type="text"
+                  id="title"
+                  placeholder="e.g. CBC Report"
+                  required
+                />
+              </label>
+              <label>
+                <span>Type</span>
+                <select id="type" required>
+                  <option value="report">Report</option>
+                  <option value="prescription">Prescription</option>
+                  <option value="image">Image</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>Notes</span>
+              <textarea
+                id="notes"
+                rows="3"
+                placeholder="Optional notes"
+              ></textarea>
+            </label>
+            <label>
+              <span>File (PDF or image)</span>
+              <input
+                type="file"
+                id="file"
+                accept="application/pdf,image/*"
+                required
+              />
+            </label>
+            <button type="submit" class="btn primary">Upload</button>
+            <p id="uploadMsg" class="muted"></p>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script src="assets/js/firebase.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/upload.js"></script>
+    <script>
+      renderNavbar();
+      renderFooter();
+      requireAuth();
+      attachUploadHandler();
+    </script>
+  </body>
+</html>

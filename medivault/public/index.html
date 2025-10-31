@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediVault — Smart Health Record Management</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container hero">
+      <section class="hero-content">
+        <h1>MediVault</h1>
+        <p class="subtitle">Smart Health Record Management System</p>
+        <p class="lead">
+          Store, manage, and share medical records securely with hospitals,
+          labs, and patients. Simple. Fast. Secure.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="signin.html">Get Started</a>
+          <a class="btn" href="login.html">I already have an account</a>
+        </div>
+      </section>
+      <section class="hero-card-grid">
+        <div class="card">
+          <h3>Secure Storage</h3>
+          <p>Upload PDF reports and images to encrypted cloud storage.</p>
+        </div>
+        <div class="card">
+          <h3>Patient & Doctor Views</h3>
+          <p>Separate, role-based dashboards using the same login system.</p>
+        </div>
+        <div class="card">
+          <h3>Smart Insights</h3>
+          <p>Simple AI-style stats and trends for quick understanding.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="assets/js/firebase.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script>
+      // Render shared layout
+      renderNavbar();
+      renderFooter();
+    </script>   <!-- Firebase SDKs (v8) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+<!-- Your Firebase configuration file -->
+<script src="assets/js/firebase.js"></script>
+</body>
+</html>
+
+
